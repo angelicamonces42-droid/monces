@@ -2,6 +2,14 @@
 # Author: Nicole Sarmiento
 # Purpose: Deploy Laravel project to GitHub
 
+param(
+    [Parameter(Mandatory=$false)]
+    [string]$GithubUsername = "angelicamonces42-droid",
+    
+    [Parameter(Mandatory=$false)]
+    [string]$RepositoryName = "monces"
+)
+
 Write-Host "Starting GitHub deployment for Laravel application..." -ForegroundColor Green
 
 # Check if Git is installed
@@ -25,7 +33,8 @@ if (-not (Test-Path .git)) {
 }
 
 # Add GitHub remote (replace with your actual username and repo)
-git remote add origin https://github.com/sarmientonicole133-sudo/123.git
+$repoUrl = "https://github.com/$GithubUsername/$RepositoryName.git"
+git remote add origin $repoUrl
 
 # Push to GitHub
 Write-Host "Pushing to GitHub..." -ForegroundColor Yellow
@@ -35,7 +44,7 @@ git push -u origin main
 Write-Host "Deployment to GitHub completed!" -ForegroundColor Green
 Write-Host ""
 Write-Host "Next steps:" -ForegroundColor Cyan
-Write-Host "1. Visit your repository at: https://github.com/sarmientonicole133-sudo/123" -ForegroundColor Yellow
+Write-Host "1. Visit your repository at: $repoUrl" -ForegroundColor Yellow
 Write-Host "2. To deploy to Railway, you can either:" -ForegroundColor Yellow
 Write-Host "   a) Install Railway CLI and run: .\deploy-railway.ps1" -ForegroundColor Yellow
 Write-Host "   b) Go to https://railway.app/new and connect to your GitHub repository" -ForegroundColor Yellow

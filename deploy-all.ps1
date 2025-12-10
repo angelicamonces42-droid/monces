@@ -4,10 +4,10 @@
 
 param(
     [Parameter(Mandatory=$false)]
-    [string]$GithubUsername = "sarmientonicole133-sudo",
+    [string]$GithubUsername = "angelicamonces42-droid",
     
     [Parameter(Mandatory=$false)]
-    [string]$RepositoryName = "123"
+    [string]$RepositoryName = "monces"
 )
 
 Write-Host "==========================================" -ForegroundColor Cyan
